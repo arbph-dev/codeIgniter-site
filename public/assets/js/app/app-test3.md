@@ -6,7 +6,7 @@ Le script application est chargé par la page
 <script type="module" src="/assets/js/app/app-test3.js"></script>
 ```
 
-Le script window intercepte les deux évents du documents
+Le script window intercepte les deux évents du document
 - DOMContentLoaded permet d'utiliser le DOM
 - onload permet de lancer l'application
 
