@@ -14,6 +14,14 @@ test3.html
 
 
 
+import ToolbarAuthPanel from '/assets/js/ui/workbench/auth/ToolbarAuthPanel.js'
+import { UserPanel } from '/assets/js/core/comp/panel_user.js'
+import { AdminPanel } from '/assets/js/core/comp/panel_admin.js'
+    // api
+import { initAuthController } from '/assets/js/features/auth/auth.controller.js'
+import { authStore } from '/assets/js/features/auth/auth.store.js'
+
+
 -->
 
 
@@ -91,7 +99,10 @@ sectionBase
 - MotComputePropertySet - [/assets/js/features/mot/props.js](/public/assets/js/features/mot/props.js)
 
 
-
+#### Panel
+- UserPanel : [/assets/js/core/comp/panel_user.js](/public/assets/js/core/comp/panel_user.js)
+- AdminPanel : [/assets/js/core/comp/panel_admin.js](/public/assets/js/core/comp/panel_admin.js)
+- ToolbarAuthPanel : [/assets/js/ui/workbench/auth/ToolbarAuthPanel.js](/public/assets/js/ui/workbench/auth/ToolbarAuthPanel.js)
 
 
 
@@ -100,13 +111,19 @@ sectionBase
 
 ### `/assets/js/features/`
 
+#### `/assets/js/features/auth/`
+- [/assets/js/features/auth/auth.controller.js](/public/assets/js/features/auth/auth.controller.js)
+- [/assets/js/features/auth/auth.store.js](/public/assets/js/features/auth/auth.store.js)
+
+---
+
 #### `/assets/js/features/image`
-[/assets/js/features/image/props.js](/public/assets/js/features/image/props.js)
+- [/assets/js/features/image/props.js](/public/assets/js/features/image/props.js)
 
 ---
 
 #### `/assets/js/features/mot`
-[/assets/js/features/mot/props.js](/public/assets/js/features/mot/props.js)
+- [/assets/js/features/mot/props.js](/public/assets/js/features/mot/props.js)
 
 ---
 
