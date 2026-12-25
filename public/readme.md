@@ -1,5 +1,11 @@
 # 2026-12-25
 Reprise du dépôt
 
+<!-- 
+test3.html
 
-[/public/assets/js/appbase.js](https://github.com/arbph-dev/codeIgniter-site/blob/master/public/assets/js/appbase.js)
+-->
+
+
+[/public/test3.html](/public/test3.html)
+[/public/assets/js/appbase.js](/public/assets/js/appbase.js)
