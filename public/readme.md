@@ -10,6 +10,10 @@ test3.html
 ](/public
 )
 
+
+
+
+
 -->
 
 
@@ -19,8 +23,26 @@ test3.html
 ## `/assets/js/`
 - [/assets/js/appbase.js](/public/assets/js/appbase.js)
 
+Charge les ressources
+
+```js
+import { sectionBase } from '/assets/js/core/comp/sectiondev.js'
+//import { sectionList } from '/assets/js/core/comp/section_list.js'
+import { motList } from '/assets/js/core/comp/section_mot_List.js'
+import { MotPropertySet ,  MotComputePropertySet } from '/assets/js/features/mot/props.js'
+import { imageList } from '/assets/js/core/comp/section_image_List.js'
+import { ImagePropertySet , ImageComputePropertySet } from '/assets/js/features/image/props.js' 
+import { adresseList } from '/assets/js/core/comp/section_adresse_List.js'
+```
+
+---
+---
+
 ### `/assets/js/app/`
 - [/assets/js/app/app-test3.js](/public/assets/js/app/app-test3.js)
+
+---
+---
 
 ### `/assets/js/core/`
 - [/assets/js/core/apiFetch.js](/public/assets/js/core/apiFetch.js)
@@ -29,6 +51,65 @@ test3.html
 - [/assets/js/core/domelements.js](/public/assets/js/core/domelements.js)
 - [/assets/js/core/domhelper.js](/public/assets/js/core/domhelper.js)
 - [/assets/js/core/eventBus.js](/public/assets/js/core/eventBus.js)
+
+
+#### `/assets/js/features/comp`
+
+```
+sectionBase
+  sectionList
+    adresseList
+    imageList
+    motList
+```
+
+
+##### sectionBase
+[/assets/js/core/comp/sectiondev.js](/public/assets/js/core/comp/sectiondev.js)
+
+##### sectionList
+[/assets/js/core/comp/section_list.js](/public/assets/js/core/comp/section_list.js)
+
+##### adresseList
+[/assets/js/core/comp/section_adresse_List.js](/public/assets/js/core/comp/section_adresse_List.js)
+
+
+##### imageList
+[/assets/js/core/comp/section_image_List.js](/public/assets/js/core/comp/section_image_List.js)
+
+
+- ImagePropertySet - [/assets/js/features/image/props.js](/public/assets/js/features/image/props.js)
+- ImageComputePropertySet - [/assets/js/features/image/props.js](/public/assets/js/features/image/props.js)
+
+
+
+
+##### motList
+[/assets/js/core/comp/section_mot_List.js](/public/assets/js/core/comp/section_mot_List.js)
+
+- MotPropertySet - [/assets/js/features/mot/props.js](/public/assets/js/features/mot/props.js)
+- MotComputePropertySet - [/assets/js/features/mot/props.js](/public/assets/js/features/mot/props.js)
+
+
+
+
+
+
+---
+---
+
+### `/assets/js/features/`
+
+#### `/assets/js/features/image`
+[/assets/js/features/image/props.js](/public/assets/js/features/image/props.js)
+
+---
+
+#### `/assets/js/features/mot`
+[/assets/js/features/mot/props.js](/public/assets/js/features/mot/props.js)
+
+---
+
 ## `/assets/css/`
 - [/assets/css/ui.css](/public/assets/css/ui.css)
 - [/assets/css/ui-nav.css](/public/assets/css/ui-nav.css)
