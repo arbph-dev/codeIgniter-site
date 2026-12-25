@@ -1,0 +1,70 @@
+/*    
+    /assets/css/cmp/table.css
+    
+    TABLEAUX                
+                 
+*/
+
+
+.cp_table2 {  
+    width: 75%;  
+    border-collapse: collapse;  
+    margin-top: 10px;  
+}  
+
+
+.cp_table {  
+    width: 40%;  
+    border-collapse: collapse;  
+    margin-top: 10px;  
+}  
+  
+.cp_table th,.cp_table2 th, .cp_table td ,.cp_table2 td{  
+    border: 1px solid #ccc;  
+    padding: 6px 10px;  
+ 
+}  
+
+/*
+--accent: #2563eb;
+--accent-hover: #1d4ed8;
+--text-header
+
+--col-info             : #0000ff;
+--col-info-secondary   : #d0d8fd;
+*/
+
+.cp_table th , .cp_table2 th {  
+    background: var(--accent);
+    color:var(--text-header);
+    text-align: center; 
+
+}  
+  
+/* 
+.cp_table tr:hover {  background: #fafafa;  }
+.cp_table tr:hover {  background: #fafafa;  }
+
+.cp_table tr { width: 80%; }
+*/
+
+
+ 
+.cp_table tr:hover , .cp_table2 tr:hover {  font-weight: 400; }
+ 
+
+.cp_table tr:nth-child(odd), .cp_table2 tr:nth-child(odd) {
+    background-color: var(--text-header);
+    color:var(--accent);
+}
+
+.cp_table tr:nth-child(even),.cp_table2 tr:nth-child(even) {
+    background-color: var(--col-info-secondary);
+    color:var(--col-info);
+}
+
+
+.cp_table td, .cp_table2 td{
+    text-align: left;
+    /*width: 20%;*/
+}
