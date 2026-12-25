@@ -14,14 +14,6 @@ test3.html
 
 
 
-import ToolbarAuthPanel from '/assets/js/ui/workbench/auth/ToolbarAuthPanel.js'
-import { UserPanel } from '/assets/js/core/comp/panel_user.js'
-import { AdminPanel } from '/assets/js/core/comp/panel_admin.js'
-    // api
-import { initAuthController } from '/assets/js/features/auth/auth.controller.js'
-import { authStore } from '/assets/js/features/auth/auth.store.js'
-
-
 -->
 
 
@@ -117,13 +109,33 @@ sectionBase
 
 ---
 
+#### `/assets/js/features/adresse`
+- [/assets/js/features/adresse/adresse.service.js](/public/assets/js/features/adresse/adresse.service.js)
+    - fetchAdresse
+    - fetchAdresseLike
+- [/assets/js/features/adresse/adresse.store.js](/public/assets/js/features/adresse/adresse.store.js)
+    - adresseStore
+
+---
+
 #### `/assets/js/features/image`
 - [/assets/js/features/image/props.js](/public/assets/js/features/image/props.js)
-
+    - ImagePropertySet
+    - ImageComputePropertySet
+- [/assets/js/features/image/image.service.js](/public/assets/js/features/image/image.service.js)
+    - fetchImage
+- [/assets/js/features/image/image.store.js](/public/assets/js/features/image/image.store.js)
+    - imageStore
 ---
 
 #### `/assets/js/features/mot`
 - [/assets/js/features/mot/props.js](/public/assets/js/features/mot/props.js)
+    - MotPropertySet
+    - MotComputePropertySet
+- [/assets/js/features/mot/mot.service.js](/public/assets/js/features/mot/mot.service.js)
+    - fetchMot
+- [/assets/js/features/mot/mot.store.js](/public/assets/js/features/mot/mot.store.js)
+    - motStore
 
 ---
 
