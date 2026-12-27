@@ -200,52 +200,33 @@ export function table( { id = null,  data = [],  columns = null, attrs = {}, onR
     Construit le tableau en partie pour gestion dynamique tri, filtrage
         Entete
             ajoute les colonnes et la gestion event
+                columns = [ {key:'id', label:'ID'} ]  
         Body
             ajoute une ligne chargement
 */
 
-export function SortTable( 
-    { 
-        id = null,
-        data = [],
-        columns = null,
-        attrs = {},
-        onColClick = null
-    } = {}) 
-    {  
-  
+export function SortTable( { id = null, columns = null, attrs = {} } = {} ) 
+{  
     const table = create("table", { id, ...attrs  } )  
-
-    if (!data || data.length === 0) {  return table  }  
-
-    if (!columns) {  columns = Object.keys(data[0]).map(k => ({ key: k, label: k })) }  
-  
-    // 🔹 THEAD  
-    const thead = create("thead")  
-    const trHead = create("tr")  
     
-    // columns = [ {key:'id', label:'ID'} ]  
-    columns.forEach(col => {
+    // construction THEAD
+    const thead = create("thead")        
+    const trHead = create("tr")  
 
+    columns.forEach(col => {
         const th = create("th") ; th.textContent = col.label
         const span = create("span", { class : 'sort-icon' } ) ; span.textContent = '▲'       
-       
         th.appendChild(span) // <span class="sort-icon">▲</span>
-
         trHead.appendChild(th)
-        
-        if (onColClick != null){
-            th.addEventListener("click", (e) => { e.stopPropagation() ; onColClick(col)  })
-        }  
     })  
   
     thead.appendChild(trHead)  
     table.appendChild(thead)  
   
-    // 🔹 TBODY  
+    // construction TBODY  
     const tbody = create("tbody")  
-
     const tr = create("tr")
+
     const td = create("td", { colspan : columns.length } ) ; td.innerHTML = "<b>Chargement…</b>"
     tr.appendChild(td) 
     
