@@ -1,34 +1,16 @@
 // /assets/js/core/comp/section_list.js
 // LastUpdate LU = 2026-12-10 07:00
 
+/* 
 
-import { byId, create  , table, qs, clear , pagination } from '/assets/js/core/domhelper.js'
+*/
+
+import { byId, create  , SortTable, qs, qsa, clear , pagination } from '/assets/js/core/domhelper.js'
 import { fieldButton , fieldText, typeofObj } from '/assets/js/core/domelements.js'
 // --- necessaire pour extension
 import { sectionBase } from '/assets/js/core/comp/sectiondev.js'
 
-// pour test on devra gérer plu shaut niveau
-// voir affection constructor sectionMotList 
-// de this._onSearch = this.motSearch
-// et this._onRowSelect
 
-
-import { fetchMot } from '/assets/js/features/mot/mot.service.js'
-import { motStore } from '/assets/js/features/mot/mot.store.js'
-
-
-/*
-un panel "buttonPanel" avec des éléments
-- input text
-- button
-- select
-un panel liste
-un panel pagination
-
-prevoir passage callback
-
-
-*/
 const DEBUG = 5 // 1 - minimum à 5 - maximum
 /*
 if (DEBUG >= 5 ){  }
@@ -83,6 +65,10 @@ export class sectionList extends sectionBase {
 
         this.sortCol = currentSort
 
+        this.tableBody = null
+        this.tableHead = null        
+        
+        this.currentData = [] // dernier jeu de données affiché, utilisé par le tri colonne
 
         if (DEBUG >= 5 ){ console.log('sectionList::constructor') }
         
@@ -91,12 +77,8 @@ export class sectionList extends sectionBase {
     }
 
     //-------------------------------------------------------------------------
-    tablerowSelect(r){ 
-        //callback propre au panel
-        throw new Error("onSearch() doit être implémentée.") 
-
-    }    
-   
+    //callback propre au panel implénté au contrat et surchargé au besoin (list +  view)    
+    tablerowSelect(r){ this.selectedRecord = r }    
     //-------------------------------------------------------------------------
     //Transmettre la page p et le nombre d'éléments pp à fetchMot(), default page: 1 et perPage: 20.
     // necessite listResults paginateResults - ajouter
@@ -105,11 +87,108 @@ export class sectionList extends sectionBase {
     }
 
     //-------------------------------------------------------------------------
+    // Branche les gestionnaires de clic sur les colonnes de this.tableHead. Appelé
+    // UNE SEULE FOIS par renderCallback(), juste après la création de la table.
+
+    initSort() {
+
+        qsa('th', this.tableHead ).forEach( ( th,i)  => {
+            
+            const ico = qs('.sort-icon' , th)
+            if (i === 0 ){ // colone 0 par defaut et ordre selon config a voir
+                ico.textContent = (this.sortCol.order === 'asc') ? ' ▲' : ' ▼' 
+            }
+            else{
+                ico.textContent = ' '  
+            }
+            
+            // gestionnaire event
+            th.addEventListener('click', () => {
+
+                // reset all colonnes
+                qsa('th', this.tableHead ).forEach( ( th )  => { 
+                    const icoall = qs('.sort-icon' , th) ; icoall.textContent = ' ' 
+                })
+
+                // gestion tri colonne et ordre
+                const col = this.columnsTable[i]//key label
+
+                if ( this.sortCol.col === col.key) {    // colone identique , on inverse l'ordre de tri
+                    this.sortCol.order = this.sortCol.order === 'asc' ? 'desc' : 'asc'
+                }
+                else{  // colone differente, tri asc par defaut
+                    this.sortCol = { col: col.key , order: 'asc' } 
+                }
+                
+                // gestion affichage colone active
+                ico.textContent = (this.sortCol.order === 'asc') ? ' ▲' : ' ▼'
+              
+//this.renderResults( this.sortResults( imageStore.data ) )
+                this.renderResults( this.sortResults( this.currentData ) )                
+
+            })            
+
+        })
+
+    }
+
+    //--------------------------------------------------------------------------
+    sortResults(data) {
+        return [...data].sort((a, b) => {
+            let va = a[this.sortCol.col] ?? ''
+            let vb = b[this.sortCol.col] ?? ''
+            if (typeof va === 'string') va = va.toLowerCase()
+            if (typeof vb === 'string') vb = vb.toLowerCase()
+            if (va < vb) return this.sortCol.order === 'asc' ? -1 : 1
+            if (va > vb) return this.sortCol.order === 'asc' ?  1 : -1
+            return 0
+        })
+    }
+    //--------------------------------------------------------------------------
+    /*
+    on peut gerer un event par cellule
+
+        td.addEventListener("click", (e) => {  
+            e.stopPropagation()  
+            onCellClick(row, col.key)  
+        })  
+    */    
+    // Ne touche qu'au tbody
+    // la table et le thead existent déjà (créés une fois par renderCallback()).
+    renderResults(data){
+
+        while (this.tableBody.firstChild) {
+            this.tableBody.removeChild(this.tableBody.firstChild);
+        }
+
+        data.forEach(row => {  
+  
+            const tr = create("tr")
+            tr.addEventListener("click", (e) => { e.stopPropagation() ; this._onRowSelect(row) }) // gestion callback
+            
+            this.columnsTable.forEach(col => {  
+                const td = create("td") ; td.textContent = row[col.key]  
+                tr.appendChild(td)  
+            })
+     
+            this.tableBody.appendChild(tr)              
+        })
+
+    }
+
+
+    //-------------------------------------------------------------------------
     // necessite _onRowSelect et son implementation tablerowSelect  heritage a suivre
-    //  throw new Error("DomainSearch() doit être implémentée.") 
+    // Implémentation générique du contrat : alimente le tbody déjà construit par renderCallback(). 
+    // Une section qui a besoin d'un rendu différent (motList, adresseList) peut toujours surcharger listResults().
     listResults( items ){
-        throw new Error("listResults() doit être implémentée.")
+        if (items != null && typeofObj(items) === 'Array'){
+            if (DEBUG >= 5 ){ console.log('sectionList::listResults; Tableau de données reçues') }
+            this.currentData = items
+            this.renderResults( this.sortResults( items ) )
+        }
     }    
+
 
     //-------------------------------------------------------------------------
 
@@ -170,7 +249,28 @@ REVOIR 20 en this.pp ??
             // zone liste
             this.list = create ('div')
             this.list.innerText = "<b>this.list</b> : element div"
-            SectionContainer.appendChild( this.list )            
+            SectionContainer.appendChild( this.list )
+            
+            //2026-12-25 ajout table au contrat
+            const dataTable = SortTable({
+                id      : `art-${this.ad}-${this.name}-Table`,
+                columns : this.columnsTable,
+                attrs   : { class: 'cp_table2' },
+            })
+
+            this.list.appendChild( dataTable )
+            //2026-12-25 ajout ref  pour tri et data
+            this.tableHead = qs( 'thead', dataTable )
+            this.tableBody = qs( 'tbody', dataTable )
+
+            this.initSort() // branche le tri colonne une seule fois sur ce thead
+
+            // zone pagination : conteneur créé une seule fois, rempli/vidé ensuite par
+            // paginateResults() à chaque recherche (replaceChildren), jamais recréé.
+            this.paginator = create ('div')
+            SectionContainer.appendChild( this.paginator )
+
+
 
             this.paginator = create ('div')
             this.paginator.innerText = "<b>this.paginator</b> : element div"
