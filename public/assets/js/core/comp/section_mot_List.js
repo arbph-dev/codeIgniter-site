@@ -30,13 +30,10 @@ export class motList extends sectionList{
 
     }
     //-------------------------------------------------------------------------
-
-
+    //
     tablerowSelect(r){ 
-        //callback propre au panel mais sera implénté au contrat et surchargé au besoin (list +  view)
-        this.selectedRecord = r
+        super.tablerowSelect( r )
         console.log( this.selectedRecord )
-
     }
 
 
@@ -58,44 +55,12 @@ export class motList extends sectionList{
             motStore.loading = false
         }   
     }
+
     //-------------------------------------------------------------------------
-    //  appel par motSearch
-    // necessite _onRowSelect et son implementation tablerowSelect  
-// heritage impose implementation ou redifinition a suivre
-
-    listResults( items ){
-    
-        if (items != null && typeofObj(items) === 'Array'){
-            console.log('motList::listResults; Tableau de données reçues )')
-
-            this.list.replaceChildren()
-            // clear(this.list) // domhelper-clear  [voir](./TASKS/2026-10-29.md) 
-
-
-
-            const motTable = table({
-                id      : 'listTableMot',
-                data    : items,
-                /*columns : [
-                    { key: 'mot_id',  label: 'ID'  },
-                    { key: 'mot_lbl', label: 'Mot' },
-                ],*/
-                columns : this.columnsTable,
-                attrs      : { class: 'cp_table' },
-                onRowClick : (row) => this._onRowSelect?.(row),
-            })   
-            
-            this.list.appendChild( motTable )
-
-        }
-    }
-    //-------------------------------------------------------------------------    
-
     paginateResults( pager ){
         if (!pager) return
-
-        console.log('EVENT (level = panel ;  MotPanel:: paginateResults; Pager de données reçues )')        
-        console.log(pager)
+        //        console.log('EVENT (level = panel ;  MotPanel:: paginateResults; Pager de données reçues )')        
+        //        console.log(pager)
         const { currentPage, pageCount } = pager
         
         this.paginator.replaceChildren()
@@ -110,8 +75,6 @@ export class motList extends sectionList{
         )
         
     }
-
-
 
 
 }
