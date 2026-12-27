@@ -35,6 +35,7 @@ import { imageList } from '/assets/js/core/comp/section_image_List.js'
 import { ImagePropertySet , ImageComputePropertySet } from '/assets/js/features/image/props.js' 
 
 import { adresseList } from '/assets/js/core/comp/section_adresse_List.js'
+import { AdressePropertySet , AdresseComputePropertySet } from '/assets/js/features/adresse/props.js'
 
 // LastUpdate LU = 2026-12-22 22:00 
 // 2026-12-20 19:00 - ajout de MotPropertySet et MotComputePropertySet
@@ -81,7 +82,10 @@ class AppIndex extends AppBase{
                 { name : 'Edit'     , idx : -1  , obj : null } ,
                 { name : 'View'     , idx : -1  , obj : null } ,
                 { name : 'Custom'   , idx : -1  , obj : null } ,
-            ] 
+            ],
+            AdressePropertySet,
+            AdresseComputePropertySet
+
         )
                 
 
@@ -135,15 +139,33 @@ class AppIndex extends AppBase{
         
     }
     
-    //redefinit la methode du contrat ??
+//redefinit la methode du contrat ??
     onDAM_SectionsSignal(payload){
+
         console.info(payload )
+        /*
+        {
+            "msg": "adresseList tablerowSelect Liste",
+            "domain": "Adresse",
+            "sname": "Liste",
+            "elid": "art-Adresse-Liste"
+        }
+        
+        dpmSections
+        .name
+        */
        
-        const foundDAM =  this.arrayDpm.find( (element) => element.domain === payload.domain )
-        console.info(foundDAM )
+        //const foundDAM =  this.arrayDpm.find( (element) => element.domain === payload.domain )
+        //console.info(foundDAM )
         
         const indexDAM =  this.arrayDpm.findIndex( (element) => element.domain === payload.domain )
-        console.info(indexDAM )
+        //console.info(indexDAM )
+
+        const indexSectionDAM = this.arrayDpm[indexDAM].dpmSections.findIndex( (element) => element.name === "Edit" )
+        console.info(indexSectionDAM )
+
+        this.switchSection(1)
+
 
     }    
 
@@ -154,4 +176,18 @@ class AppIndex extends AppBase{
 document.addEventListener("DOMContentLoaded", () => { APP = new AppIndex() }) 
 //-----------------------------------------------------------------------------
 //
-window.onload = (event) => { APP.boot() } // onload 
+window.onload = (event) => { APP.boot() } // onload
+
+/*
+ * Gestionnaire Event du document :: readystatechange
+ * peut déclencher des traitements
+
+document.addEventListener("readystatechange", (event) => {
+    switch (document.readyState) {   
+        case "interactive"  :   { cl( 'Event :: readystatechange' , "document.readyState = "+ document.readyState ) ; break }
+        case "complete"     :   { cl( 'Event :: readystatechange' , "document.readyState = "+ document.readyState ) ; break }  
+        default             :   break;
+        }        
+    }    
+)
+*/
