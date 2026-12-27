@@ -25,7 +25,7 @@ export class adresseList extends sectionList{
         //--------------------------------------------------------------------------------------------------------------------------
         tablerowSelect(r){ 
             //callback propre au panel mais sera implénté au contrat et surchargé au besoin (list +  view)
-            this.selectedRecord = r
+            super.tablerowSelect( r )
             console.log( this.selectedRecord )
     
             const SectionHeaderP = qs( 'p' , this.header )
@@ -62,44 +62,9 @@ export class adresseList extends sectionList{
         }
     
         //--------------------------------------------------------------------------------------------------------------------------
-        /*
-        columns : [
-            { key: 'id',         label: 'ID'    },
-            { key: 'cp_commune', label: 'Ville' },
-            { key: 'cp_codepostal', label: 'CP'    },
-        ],
-
-        */
-        listResults( items ){
-            if (items != null && typeofObj(items) === 'Array'){
-                console.log('EVENT (level = section ;  adresseList:: listResults; Tableau de données reçues )')
-    
-                this.list.replaceChildren()
-                // clear(this.list) // domhelper-clear  [voir](./TASKS/2026-10-29.md) 
-    
-                const imageTable = table({
-                    id      : 'listTableAdresse',
-                    data    : items,
-                    columns : [
-                        { key: 'id',  label: 'ID'  },
-                        { key: 'cp_commune',  label: 'VILLE'  },     
-                        { key: 'cp_codepostal', label: 'CP' },
-                    ],
-                    attrs      : { class: 'cp_table2' },
-                    onRowClick : (row) => this._onRowSelect?.(row),
-                })   
-                
-                this.list.appendChild( imageTable )
-    
-            }
-        }
-        //--------------------------------------------------------------------------------------------------------------------------
 
         paginateResults( pager ){
             if (!pager) return
-
-            console.log('EVENT (level = section ;  adresseList:: paginateResults; Pager de données reçues )')        
-            console.log(pager)
             const { currentPage, pageCount } = pager
         
             this.paginator.replaceChildren()
