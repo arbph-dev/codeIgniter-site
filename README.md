@@ -1,3 +1,6 @@
+<!-- 
+
+-->
 # application SPA
 
 **Historique**
@@ -10,8 +13,13 @@
 - 2026-10-16 : réintégration des composants
 - 2026-10-14 : refonte front end
 
-# 2026-12-25
-Reprise du dépôt
+# Description
+[AppBase](./FRONTEND/APP/AppBase.md)
+AppBase implémente le Contrat pour les applications
+AppIndex configure l'application avec les DomainArticleManager (DAMs)
+
+AppBase utilise les DomainArticleManager pour gèrer les  containers : articles et sections (element dom)
+Les sections sont associés à des classes
 
 
 ## Ressources
