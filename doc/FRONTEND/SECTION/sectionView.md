@@ -3,6 +3,7 @@
 
 Requis
 - [/assets/js/core/domhelper.js](/public/assets/js/core/domhelper.js)
+    - [notice](https://github.com/arbph-dev/codeIgniter-site/blob/master/public/assets/js/core/domhelper.js#L666)
 
 ## Propriétés
 
