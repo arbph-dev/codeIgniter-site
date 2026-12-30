@@ -287,7 +287,7 @@ this._buildUserBar(this._user).forEach(el => this._target.appendChild(el))
 
 
 
-
+<!--
 
 ---
 
@@ -338,3 +338,4 @@ auth:success
 /assets/js/ui/workbench/auth/ToolbarAuthPanel.js
 /assets/js/ui/workbench/adresse/AdresseWorkbench.js
 ```
+-->
