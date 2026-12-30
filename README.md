@@ -1,10 +1,16 @@
 <!-- 
+[
 
+](
+./doc/FRONTEND/APP/
+./doc/FRONTEND/
+)
 -->
 # application SPA
 
 **Historique**
 - 2026-12-30 : remise a jour documentation
+  - Mise en production ComputePropertySet
 - 2026-12-25 : remise a jour sources
 - 2026-10-25 :  application
 - 2026-10-19 : extraction des styles callout
@@ -14,12 +20,15 @@
 - 2026-10-14 : refonte front end
 
 # Description
-[AppBase](./FRONTEND/APP/AppBase.md)
+[AppBase](./doc/FRONTEND/APP/AppBase.md)
 AppBase implémente le Contrat pour les applications
 AppIndex configure l'application avec les DomainArticleManager (DAMs)
 
 AppBase utilise les DomainArticleManager pour gèrer les  containers : articles et sections (element dom)
 Les sections sont associés à des classes
+
+
+
 
 
 ## Ressources
