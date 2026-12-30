@@ -1,6 +1,27 @@
 
 # Classe
 
+```mermaid
+classDiagram
+    class sectionView {
+        +String name
+		+Ptr~Object~ auth 
+        +String ad 
+        +String sad 
+        +String st        
+        +Array~Object~ ps 
+        +Array~Object~ cps 
+        +Ptr~Function~ cbSectionsSignal
+        +String elId
+        +constructor()
+        +_userCan()
+        +_getId()
+        +render()
+        +renderCallback(PtrCb)
+    }
+```
+
+
 Requis
 - [/assets/js/core/domhelper.js](/public/assets/js/core/domhelper.js)
     - [notice](https://github.com/arbph-dev/codeIgniter-site/blob/master/public/assets/js/core/domhelper.js#L666)
