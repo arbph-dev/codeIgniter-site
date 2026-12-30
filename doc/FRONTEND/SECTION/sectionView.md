@@ -23,6 +23,7 @@ classDiagram
 
 
 Requis
+- [sectionBase](/public/assets/js/core/comp/sectiondev.js) - /assets/js/core/comp/sectiondev.js
 - [/assets/js/core/domhelper.js](/public/assets/js/core/domhelper.js)
     - [notice](https://github.com/arbph-dev/codeIgniter-site/blob/master/public/assets/js/core/domhelper.js#L666)
 
