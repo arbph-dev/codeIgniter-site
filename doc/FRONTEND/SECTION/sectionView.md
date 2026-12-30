@@ -1,0 +1,41 @@
+
+# Classe
+
+## Propriétés
+
+## Méthodes
+
+### `_render()`
+    
+sectionBase::renderCallback appelera _render()
+
+on redefinit _render() du contrat sectionBase pour l' adapter au besoin : multi zone ,carte etc
+
+-  a noter que this.cbSectionsSignal est disponible
+
+```js
+_render(){
+    const SectionContainer = qs('#'+this.elId )
+
+    this.Layout = {
+        css   : 'view_layout',
+        zones : [
+            { name: 'left',   css: 'view_layout2c_c0'   },
+            { name: 'center', css: 'view_layout2c_c1'  }
+        ],
+    }
+
+    const container = create('div', { class: this.Layout.css })
+
+    this.Layout.zones.forEach(zone =>
+    {
+        zone.el = create('div', { class: zone.css })
+        zone.el.innerText = zone.name
+        // notice - '/assets/js/core/domhelper.js'
+        zone.el.appendChild( notice('loading' , 'View is ready') )
+        container.appendChild(zone.el)
+    })
+    
+    SectionContainer.appendChild( container )
+}
+```
