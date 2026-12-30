@@ -2,6 +2,8 @@ l'arborescence evolue, on sépare le code des composants pour les évoloutions
 - on modifie les documents html
 - on scinde les scripts applications
 
+
+<!--
 ## Structure
 
 - header [`UI-header.md`](/doc/FRONTEND/UI-header.md)
@@ -108,7 +110,7 @@ const PAGE_CONFIG = {
         this.fullscreenButton?.addEventListener( "click", () => this.fullscreenSwitch() )
 ```
 
-
+-->
 
 
 
