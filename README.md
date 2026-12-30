@@ -1,5 +1,27 @@
-# application codeIgniter
+# application SPA
 
+**Historique**
+- 2026-12-30 : remise a jour documentation
+- 2026-10-25 :  application
+- 2026-10-19 : extraction des styles callout
+- 2026-10-18 : extraction classe nav
+- 2026-10-18 : ajout de classe pour les titres
+- 2026-10-16 : réintégration des composants
+- 2026-10-14 : refonte front end
+
+
+
+
+## Ressources
+
+### Fichiers
+
+
+
+
+
+
+<!-- 
 **Historique**
 - 2026-10-14 : refonte front end
 - 2026-10-16 : réintégration des composants
@@ -63,7 +85,7 @@
   
 pas de rwd
 
-<!-- 
+
 
 ## UI
 2026-10-14 : refonte application
