@@ -2,9 +2,14 @@
 [
 
 ](
-./doc/FRONTEND/APP/
-./doc/FRONTEND/
 )
+./doc/FRONTEND/
+./doc/FRONTEND/APP/
+./doc/FRONTEND/SECTION/
+
+
+
+
 -->
 # application SPA
 
@@ -32,11 +37,19 @@ Les sections sont associés à des classes
 
 ---
 # SECTION
+- [sectionBase](./doc/FRONTEND/SECTION/sectionBase.md)
+  - [sectionView](./doc/FRONTEND/SECTION/sectionView.md)
+
 
 ## VIEW
 
-### sectionView
-sectionView - /assets/js/core/comp/section_view.js
+### [sectionView](./doc/FRONTEND/SECTION/sectionView.md)
+[sectionView](./doc/FRONTEND/SECTION/sectionView.md) - /assets/js/core/comp/section_view.js
+
+sectionBase::renderCallback appele _render()
+
+sectionView redefinit _render() du contrat sectionBase pour l' adapter au besoin : multi zone ,carte etc
+-  a noter que this.cbSectionsSignal est disponible par le contrat sectionBase
 
 #### gestion Layout avec zones
 
