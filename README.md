@@ -11,6 +11,8 @@
 **Historique**
 - 2026-12-30 : remise a jour documentation
   - Mise en production ComputePropertySet
+  - gestion Layout avec zones
+    - création fichier /assets/css/cmp/view.css
 - 2026-12-25 : remise a jour sources
 - 2026-10-25 :  application
 - 2026-10-19 : extraction des styles callout
@@ -22,16 +24,47 @@
 # Description
 [AppBase](./doc/FRONTEND/APP/AppBase.md)
 AppBase implémente le Contrat pour les applications
-AppIndex configure l'application avec les DomainArticleManager (DAMs)
+[AppIndex](./doc/FRONTEND/APP/AppIndex.md) configure l'application avec les DomainArticleManager (DAMs)
 
 AppBase utilise les DomainArticleManager pour gèrer les  containers : articles et sections (element dom)
 Les sections sont associés à des classes
 
+---
 
 
+# VIEW
 
+## sectionView
+sectionView - /assets/js/core/comp/section_view.js
 
-## Ressources
+### gestion Layout avec zones
+
+création fichier /assets/css/cmp/view.css
+```css
+.view_layout{
+    display   : flex;
+    align-items : flex-start;
+    gap       : var(--wb-gap);
+    width     : 100%;
+    min-height: calc(100vh - 2 * var(--wb-padding));
+}
+── Layout 2 zones ──
+.view_layout2c_c0 { flex: 0 0 300px; min-width: 0; }
+.view_layout2c_c1 { flex: 1;         min-width: 0; }
+── Layout 3 zones ──
+.view_layout3c_c0 { flex : 0 0 300px ; min-width: 0; }
+.view_layout3c_c1 { flex : 0 0 360px ; min-width: 0; }
+.view_layout3c_c2 { flex : 1;          min-width: 0; }
+
+```
+
+### ajout de classe css dans AppIndex - /test3.html
+```
+<link rel="stylesheet" href="/assets/css/cmp/view.css" >
+```
+---
+
+# Ressources
 
 ### Fichiers
 
