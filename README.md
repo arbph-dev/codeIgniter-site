@@ -22,22 +22,23 @@
 - 2026-10-14 : refonte front end
 
 # Description
-[AppBase](./doc/FRONTEND/APP/AppBase.md)
-AppBase implémente le Contrat pour les applications
+[AppBase](./doc/FRONTEND/APP/AppBase.md) implémente le Contrat pour les applications
+
 [AppIndex](./doc/FRONTEND/APP/AppIndex.md) configure l'application avec les DomainArticleManager (DAMs)
 
 AppBase utilise les DomainArticleManager pour gèrer les  containers : articles et sections (element dom)
+
 Les sections sont associés à des classes
 
 ---
+# SECTION
 
+## VIEW
 
-# VIEW
-
-## sectionView
+### sectionView
 sectionView - /assets/js/core/comp/section_view.js
 
-### gestion Layout avec zones
+#### gestion Layout avec zones
 
 création fichier /assets/css/cmp/view.css
 ```css
@@ -58,7 +59,7 @@ création fichier /assets/css/cmp/view.css
 
 ```
 
-### ajout de classe css dans AppIndex - /test3.html
+#### ajout de classe css dans AppIndex - /test3.html
 ```
 <link rel="stylesheet" href="/assets/css/cmp/view.css" >
 ```
