@@ -2,7 +2,7 @@
 # Classe
 
 Requis
-- [/assets/js/core/domhelper.js](./public/assets/js/core/domhelper.js)
+- [/assets/js/core/domhelper.js](/public/assets/js/core/domhelper.js)
 
 ## Propriétés
 
