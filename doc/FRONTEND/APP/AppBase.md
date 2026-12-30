@@ -1,5 +1,9 @@
+<!-- 
+2026-12-30 : creation
 
-Contrat pour les applications
+-->
+
+
 
 
 ---
