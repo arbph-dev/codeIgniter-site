@@ -1,6 +1,9 @@
 
 # Classe
 
+Requis
+- [/assets/js/core/domhelper.js](./public/assets/js/core/domhelper.js)
+
 ## Propriétés
 
 ## Méthodes
