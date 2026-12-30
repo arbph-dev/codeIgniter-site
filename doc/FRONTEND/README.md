@@ -1,6 +1,11 @@
-l'arborescence evolue, on sépare le code des composants pour les évoloutions
-- on modifie les documents html
-- on scinde les scripts applications
+# 2026-12-30
+
+L'application à singulièrement évoluée vers des "contrats"
+
+- AppIndex sur contrat AppBase
+
+Les fichiers principaux seront documentés ici :
+
 
 
 <!--
