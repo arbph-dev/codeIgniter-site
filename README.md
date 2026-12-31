@@ -13,7 +13,7 @@
 -->
 # application SPA
 
-
+<img src="fichiers.png" alt="Description" width="400" />
 [structure](fichiers.png)
 
 
