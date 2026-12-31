@@ -13,6 +13,10 @@
 -->
 # application SPA
 
+
+[strucutre](fichiers.png)
+
+
 **Historique**
 - 2026-12-30 : remise a jour documentation
   - Mise en production ComputePropertySet
