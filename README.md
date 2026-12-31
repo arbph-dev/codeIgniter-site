@@ -14,7 +14,7 @@
 # application SPA
 
 
-[strucutre](fichiers.png)
+[structure](fichiers.png)
 
 
 **Historique**
